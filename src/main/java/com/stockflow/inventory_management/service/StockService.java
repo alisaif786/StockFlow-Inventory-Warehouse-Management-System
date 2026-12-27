@@ -37,7 +37,7 @@ public class StockService {
                 product.getQuantity()+stockUpdateRequestDto.quantity();
 
         StockTransaction stock= new StockTransaction();
-        stock.setType(stockUpdateRequestDto.type());
+        stock.setType("STOCK_IN");
         stock.setPreviousQuantity(product.getQuantity());
         log.info("Current Quantity: "+product.getQuantity());
         stock.setQuantityChnaged(stockUpdateRequestDto.quantity());
@@ -65,4 +65,50 @@ public class StockService {
                 product.getMinimumStock()
         );
     }
+
+    @Transactional
+    public ProductResponseDto removeInventoryToProduct(Long id, StockUpdateRequestDto stockUpdateRequestDto){
+
+        Product product=
+                productRepository.findById(id)
+                        .orElseThrow(()->new ProductNotFoundException(("Product not found with id: "+id)));
+
+        if (product.getQuantity()<stockUpdateRequestDto.quantity()) {
+            throw new IllegalArgumentException("Insufficient stock available");
+        }
+
+        Integer quantity=
+                product.getQuantity()-stockUpdateRequestDto.quantity();
+
+        StockTransaction stock= new StockTransaction();
+        stock.setType("STOCK_OUT");
+        stock.setPreviousQuantity(product.getQuantity());
+        log.info("Current Quantity: "+product.getQuantity());
+        stock.setQuantityChnaged(stockUpdateRequestDto.quantity());
+
+        product.setQuantity(quantity);
+        productRepository.save(product);
+
+        stock.setNewQuantity(product.getQuantity());
+        log.info("Current Quantity: "+product.getQuantity());
+        stock.setCreatedAt(LocalDateTime.now());
+        stock.setProduct(product);
+
+        stockTransactionRepository.save(stock);
+
+
+        log.info("Stock updated successfully!");
+
+        return new ProductResponseDto(
+                product.getId(),
+                product.getName(),
+                product.getSku(),
+                product.getCategory(),
+                product.getQuantity(),
+                product.getPrice(),
+                product.getMinimumStock()
+        );
+    }
+
+    pu
 }

@@ -29,4 +29,15 @@ public class StockController {
         ).body(response);
     }
 
+    @PatchMapping("/{id}/stock-out")
+    public ResponseEntity<ProductResponseDto> removeInventoryToProduct(@PathVariable Long id,
+                                                                    @Valid @RequestBody StockUpdateRequestDto stockUpdateRequestDto){
+        ProductResponseDto response=
+                stockService.removeInventoryToProduct(id ,stockUpdateRequestDto);
+
+        return ResponseEntity.status(
+                HttpStatus.CREATED
+        ).body(response);
+    }
+
 }
