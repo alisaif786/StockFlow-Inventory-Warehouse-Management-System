@@ -4,6 +4,7 @@ import com.stockflow.inventory_management.dto.ProductRequestDto;
 import com.stockflow.inventory_management.dto.ProductResponseDto;
 import com.stockflow.inventory_management.entity.Product;
 import com.stockflow.inventory_management.service.ProductService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +23,7 @@ public class ProductController {
     }
 
     @PostMapping
-    public ResponseEntity<ProductResponseDto> addProduct(@RequestBody ProductRequestDto productRequestDto){
+    public ResponseEntity<ProductResponseDto> addProduct(@Valid @RequestBody ProductRequestDto productRequestDto){
 
         ProductResponseDto productResponse=
                 productService.addProduct(productRequestDto);
@@ -55,7 +56,7 @@ public class ProductController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<ProductResponseDto> updateProduct(@PathVariable Long id, @RequestBody ProductRequestDto productRequestDto){
+    public ResponseEntity<ProductResponseDto> updateProduct(@PathVariable Long id, @Valid @RequestBody ProductRequestDto productRequestDto){
 
         ProductResponseDto response=
                 productService.updateProduct(id, productRequestDto);
@@ -66,12 +67,14 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public String deleteProductById(@PathVariable Long id){
+    public ResponseEntity<String> deleteProductById(@PathVariable Long id){
 
         String response=
                 productService.deleteProduct(id);
 
-        return response;
+        return ResponseEntity.status(
+                HttpStatus.OK
+        ).body(response);
     }
 
 }

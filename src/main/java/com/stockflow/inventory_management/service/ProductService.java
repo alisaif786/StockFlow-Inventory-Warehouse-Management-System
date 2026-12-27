@@ -3,6 +3,7 @@ package com.stockflow.inventory_management.service;
 import com.stockflow.inventory_management.dto.ProductRequestDto;
 import com.stockflow.inventory_management.dto.ProductResponseDto;
 import com.stockflow.inventory_management.entity.Product;
+import com.stockflow.inventory_management.exception.DuplicateSkuException;
 import com.stockflow.inventory_management.exception.ProductNotFoundException;
 import com.stockflow.inventory_management.repository.ProductRepository;
 import org.springframework.stereotype.Service;
@@ -29,6 +30,9 @@ public class ProductService {
         product.setCategory(productRequestDto.category());
         product.setMinimumStock(productRequestDto.minimumStock());
 
+        if(productRepository.existsBySku(productRequestDto.sku())) {
+            throw new DuplicateSkuException("SKU can't be DUPLICATE!!");
+        }
         Product respose=
                 productRepository.save(product);
 
@@ -108,7 +112,7 @@ public class ProductService {
 
         productRepository.delete(product);
 
-        return "Product has been deleted";
+        return "Product has been deleted Successfully!";
 
     }
 
