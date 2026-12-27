@@ -1,0 +1,115 @@
+package com.stockflow.inventory_management.service;
+
+import com.stockflow.inventory_management.dto.ProductRequestDto;
+import com.stockflow.inventory_management.dto.ProductResponseDto;
+import com.stockflow.inventory_management.entity.Product;
+import com.stockflow.inventory_management.exception.ProductNotFoundException;
+import com.stockflow.inventory_management.repository.ProductRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+public class ProductService {
+
+    private ProductRepository productRepository;
+
+    public ProductService(ProductRepository productRepository) {
+        this.productRepository = productRepository;
+    }
+
+    public ProductResponseDto addProduct(ProductRequestDto productRequestDto) {
+
+        Product product = new Product();
+        product.setName(productRequestDto.name());
+        product.setSku(productRequestDto.sku());
+        product.setPrice(productRequestDto.price());
+        product.setQuantity(productRequestDto.quantity());
+        product.setCategory(productRequestDto.category());
+        product.setMinimumStock(productRequestDto.minimumStock());
+
+        Product respose=
+                productRepository.save(product);
+
+        ProductResponseDto productResponseDto=new ProductResponseDto(
+                respose.getId(), respose.getName(),
+                respose.getSku(), respose.getCategory(), respose.getQuantity(), respose.getPrice(),
+                respose.getMinimumStock()
+        );
+
+        return productResponseDto;
+    }
+
+    public List<ProductResponseDto> getAllProducts() {
+
+        List<Product> products=
+                productRepository.findAll();
+
+        List<ProductResponseDto> productResponseDtos=new ArrayList<>();
+        for(Product product:products){
+            ProductResponseDto productResponseDto=new ProductResponseDto(product.getId(), product.getName(),
+            product.getSku(), product.getCategory(), product.getQuantity(), product.getPrice(),
+            product.getMinimumStock());
+
+            productResponseDtos.add(productResponseDto);
+        }
+        return productResponseDtos;
+    }
+
+    public ProductResponseDto getProductById(Long id){
+
+        Product product=
+                productRepository.findById(id).
+                        orElseThrow(()->new ProductNotFoundException("Product not found with id: "+id));
+
+        return new ProductResponseDto(
+                product.getId(),
+                product.getName(),
+                product.getSku(),
+                product.getCategory(),
+                product.getQuantity(),
+                product.getPrice(),
+                product.getMinimumStock()
+        );
+    }
+
+    public ProductResponseDto updateProduct(Long id, ProductRequestDto productRequestDto) {
+
+        Product product=
+                productRepository.findById(id).
+                        orElseThrow(()->new ProductNotFoundException(("Product not found with id: "+id)));
+
+        product.setName(productRequestDto.name());
+        product.setSku(productRequestDto.sku());
+        product.setPrice(productRequestDto.price());
+        product.setQuantity(productRequestDto.quantity());
+        product.setCategory(productRequestDto.category());
+        product.setMinimumStock(productRequestDto.minimumStock());
+
+        Product updatedProduct=productRepository.save(product);
+
+        return new ProductResponseDto(
+                updatedProduct.getId(),
+                updatedProduct.getName(),
+                updatedProduct.getSku(),
+                updatedProduct.getCategory(),
+                updatedProduct.getQuantity(),
+                updatedProduct.getPrice(),
+                updatedProduct.getMinimumStock()
+        );
+    }
+
+    public String deleteProduct(Long id){
+
+        Product product=
+                productRepository.findById(id).
+                        orElseThrow(()->new ProductNotFoundException(("Product not found with id: "+id)));
+
+        productRepository.delete(product);
+
+        return "Product has been deleted";
+
+    }
+
+}
