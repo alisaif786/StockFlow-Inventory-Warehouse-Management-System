@@ -1,6 +1,7 @@
 package com.stockflow.inventory_management.service;
 
 import com.stockflow.inventory_management.dto.ProductResponseDto;
+import com.stockflow.inventory_management.dto.StockTransactionResponseDto;
 import com.stockflow.inventory_management.dto.StockUpdateRequestDto;
 import com.stockflow.inventory_management.entity.Product;
 import com.stockflow.inventory_management.entity.StockTransaction;
@@ -12,6 +13,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Slf4j
@@ -110,5 +113,24 @@ public class StockService {
         );
     }
 
-    pu
+    public List<StockTransactionResponseDto> viewTransacionsHistory(Long id){
+
+        List<StockTransaction> stocks=
+                stockTransactionRepository.findByProductId(id);
+
+        List<StockTransactionResponseDto> transactionHistory
+                =new ArrayList<StockTransactionResponseDto>();
+
+        for(StockTransaction stock : stocks) {
+            transactionHistory.add(new StockTransactionResponseDto(
+                    stock.getId(),
+                    stock.getType(),
+                    stock.getPreviousQuantity(),
+                    stock.getQuantityChnaged(),
+                    stock.getNewQuantity(),
+                    stock.getCreatedAt()
+            ));
+        }
+        return transactionHistory;
+    }
 }

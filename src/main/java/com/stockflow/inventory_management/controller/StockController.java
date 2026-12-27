@@ -1,12 +1,15 @@
 package com.stockflow.inventory_management.controller;
 
 import com.stockflow.inventory_management.dto.ProductResponseDto;
+import com.stockflow.inventory_management.dto.StockTransactionResponseDto;
 import com.stockflow.inventory_management.dto.StockUpdateRequestDto;
 import com.stockflow.inventory_management.service.StockService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/stocks")
@@ -40,4 +43,13 @@ public class StockController {
         ).body(response);
     }
 
+    @GetMapping("/{id}/transactions")
+    public ResponseEntity<List<StockTransactionResponseDto>> viewTransactions(@PathVariable Long id){
+
+        List<StockTransactionResponseDto> response=
+                stockService.viewTransacionsHistory(id);
+
+        return ResponseEntity.
+                status(HttpStatus.OK).body(response);
+    }
 }
