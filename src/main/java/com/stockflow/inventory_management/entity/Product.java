@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Entity
 @Table(name = "products")
@@ -30,4 +31,7 @@ public class Product {
     private BigDecimal price;
 
     private Integer minimumStock;
+
+    @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
+    private List<StockTransaction> stockTransactions;
 }

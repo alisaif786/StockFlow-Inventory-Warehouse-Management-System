@@ -2,11 +2,10 @@ package com.stockflow.inventory_management.controller;
 
 import com.stockflow.inventory_management.dto.ProductRequestDto;
 import com.stockflow.inventory_management.dto.ProductResponseDto;
-import com.stockflow.inventory_management.entity.Product;
+import com.stockflow.inventory_management.dto.StockUpdateRequestDto;
 import com.stockflow.inventory_management.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.RequestEntity;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

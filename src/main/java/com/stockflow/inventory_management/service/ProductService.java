@@ -2,16 +2,19 @@ package com.stockflow.inventory_management.service;
 
 import com.stockflow.inventory_management.dto.ProductRequestDto;
 import com.stockflow.inventory_management.dto.ProductResponseDto;
+import com.stockflow.inventory_management.dto.StockUpdateRequestDto;
 import com.stockflow.inventory_management.entity.Product;
 import com.stockflow.inventory_management.exception.DuplicateSkuException;
 import com.stockflow.inventory_management.exception.ProductNotFoundException;
 import com.stockflow.inventory_management.repository.ProductRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Slf4j
 public class ProductService {
 
     private ProductRepository productRepository;
@@ -115,5 +118,4 @@ public class ProductService {
         return "Product has been deleted Successfully!";
 
     }
-
 }
