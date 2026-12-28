@@ -118,4 +118,26 @@ public class ProductService {
         return "Product has been deleted Successfully!";
 
     }
+
+    public List<ProductResponseDto> getLowStockProducts(){
+
+        List<Product> lowStockProducts=
+                productRepository.findLowStock();
+
+        List<ProductResponseDto> productResponseDtos=new ArrayList<>();
+
+        for(Product product:lowStockProducts){
+            productResponseDtos.add(new  ProductResponseDto(
+                    product.getId(),
+                    product.getName(),
+                    product.getSku(),
+                    product.getCategory(),
+                    product.getQuantity(),
+                    product.getPrice(),
+                    product.getMinimumStock()
+            ));
+        }
+
+        return productResponseDtos;
+    }
 }

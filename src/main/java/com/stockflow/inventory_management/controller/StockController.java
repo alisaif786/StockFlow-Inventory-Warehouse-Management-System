@@ -50,6 +50,8 @@ public class StockController {
                 stockService.viewTransacionsHistory(id);
 
         return ResponseEntity.
-                status(HttpStatus.OK).body(response);
+                status(HttpStatus.OK).
+                body(response);
     }
+
 }

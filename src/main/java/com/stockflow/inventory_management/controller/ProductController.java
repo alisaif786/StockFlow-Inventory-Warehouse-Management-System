@@ -76,4 +76,15 @@ public class ProductController {
         ).body(response);
     }
 
+    @GetMapping("/low-stock")
+    public ResponseEntity<List<ProductResponseDto>> getLowStockProducts(){
+
+        List<ProductResponseDto> response=
+                productService.getLowStockProducts();
+
+        return ResponseEntity.
+                status(HttpStatus.OK).
+                body(response);
+    }
+
 }
