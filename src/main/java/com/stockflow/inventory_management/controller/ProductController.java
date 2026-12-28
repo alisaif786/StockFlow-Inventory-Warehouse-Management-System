@@ -2,14 +2,22 @@ package com.stockflow.inventory_management.controller;
 
 import com.stockflow.inventory_management.dto.ProductRequestDto;
 import com.stockflow.inventory_management.dto.ProductResponseDto;
-import com.stockflow.inventory_management.dto.StockUpdateRequestDto;
 import com.stockflow.inventory_management.service.ProductService;
 import jakarta.validation.Valid;
+
+import lombok.Builder;
+import org.springframework.boot.context.properties.bind.DefaultValue;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+
+import static tools.jackson.databind.util.ClassUtil.defaultValue;
 
 @RestController
 @RequestMapping("/api/products")
@@ -32,10 +40,20 @@ public class ProductController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductResponseDto>> getAllProducts(){
+    public ResponseEntity<Page<ProductResponseDto>> getAllProducts(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "name") String sortBy,
+            @RequestParam(defaultValue = "asc") String order){
 
-        List<ProductResponseDto> response=
-                productService.getAllProducts();
+        Sort sort = order.equalsIgnoreCase("desc")
+                ? Sort.by(sortBy).descending()
+                : Sort.by(sortBy).ascending();
+
+       Pageable pageable= PageRequest.of(page,size, sort);
+
+        Page<ProductResponseDto> response=
+                productService.getAllProducts(pageable);
 
         return ResponseEntity.
                 status(HttpStatus.OK)

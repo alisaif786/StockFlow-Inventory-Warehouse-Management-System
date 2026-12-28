@@ -8,6 +8,8 @@ import com.stockflow.inventory_management.exception.DuplicateSkuException;
 import com.stockflow.inventory_management.exception.ProductNotFoundException;
 import com.stockflow.inventory_management.repository.ProductRepository;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -48,20 +50,25 @@ public class ProductService {
         return productResponseDto;
     }
 
-    public List<ProductResponseDto> getAllProducts() {
 
-        List<Product> products=
-                productRepository.findAll();
+    public Page<ProductResponseDto> getAllProducts(Pageable pageable) {
 
-        List<ProductResponseDto> productResponseDtos=new ArrayList<>();
-        for(Product product:products){
-            ProductResponseDto productResponseDto=new ProductResponseDto(product.getId(), product.getName(),
-            product.getSku(), product.getCategory(), product.getQuantity(), product.getPrice(),
-            product.getMinimumStock());
+        Page<Product> products=
+                productRepository.findAll(pageable);
 
-            productResponseDtos.add(productResponseDto);
-        }
-        return productResponseDtos;
+        Page<ProductResponseDto> response =
+                products.map(this::convertToDto);
+
+        return response;
+    }
+    private ProductResponseDto convertToDto(Product product) {
+
+        ProductResponseDto dto = new ProductResponseDto(
+                product.getId(), product.getName(),
+                product.getSku(), product.getCategory(), product.getQuantity(), product.getPrice(),
+                product.getMinimumStock()
+        );
+        return dto;
     }
 
     public ProductResponseDto getProductById(Long id){
