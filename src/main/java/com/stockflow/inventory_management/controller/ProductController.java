@@ -5,8 +5,6 @@ import com.stockflow.inventory_management.dto.ProductResponseDto;
 import com.stockflow.inventory_management.service.ProductService;
 import jakarta.validation.Valid;
 
-import lombok.Builder;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -17,8 +15,6 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-
-import static tools.jackson.databind.util.ClassUtil.defaultValue;
 
 @RestController
 @RequestMapping("/api/products")

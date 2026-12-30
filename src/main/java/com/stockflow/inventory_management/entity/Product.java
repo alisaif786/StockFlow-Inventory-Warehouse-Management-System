@@ -34,4 +34,8 @@ public class Product {
 
     @OneToMany(mappedBy = "product", cascade = CascadeType.ALL)
     private List<StockTransaction> stockTransactions;
+
+    @Version
+    private Long version;
+
 }
