@@ -2,6 +2,7 @@ package com.stockflow.inventory_management.controller;
 
 import com.stockflow.inventory_management.exception.DuplicateSkuException;
 import com.stockflow.inventory_management.exception.ProductNotFoundException;
+import com.stockflow.inventory_management.exception.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -51,6 +52,13 @@ public class GlobalExceptionHandler {
     public ResponseEntity<String> handleResponseStatusException(ResponseStatusException ex){
 
         return ResponseEntity.status(ex.getStatusCode())
+                .body(ex.getMessage());
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<String> handleUserNotFoundException(UserNotFoundException ex){
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(ex.getMessage());
     }
 
